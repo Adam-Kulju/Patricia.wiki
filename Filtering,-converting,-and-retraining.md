@@ -42,3 +42,26 @@ clang++ converter.cpp -o a -Ofast -march=native
 Keep in mind that text files take up more space than .bin files so ensure your computer has enough storage space to handle it.
 
 
+
+***
+
+
+## Full Descriptions of Patricia's filtering algorithms:
+
+`position_filter_1`: Saves positions with general compensation - i.e. being down significantly in material yet still having at least a playable position. (Note: I currently do not recommend using this one.)
+
+`position_filter_2`: Saves positions where one side's king is exposed and under attack by enemy pieces.
+
+`position_filter_3`: Saves positions where one side has a major space advantage.
+
+`position_filter_4`: Saves opposite side castling positions with lots of material on the board and one side attempting a pawn storm.
+
+`position_filter_5`: Saves positions where one side is significantly behind in development.
+
+`position_filter_6`: Saves positions where one side can't castle and has an open king. This is somewhat similar to 2 but doesn't take into account attackers and uses a different method for calculating defensive strength.
+
+`position_filter_7`: Saves positions where many pieces are able to move near, are near, or are pointing at the enemy king. This uses a simple but effective ray calculator instead of a full mobility calculation.
+
+`position_filter_8`: Saves positions where one side has an extremely powerful minor piece that can't be traded off easily. Many such positions result from exchange sacrifices and even if they don't the dominant piece is a long term advantage that often leads to dynamics down the line.
+
+`position_filter_9`: Currently Patricia's best filtering script. It is a fixed version of `position_filter_1` that saves positions where we are doing much better than material balance would suggest.
