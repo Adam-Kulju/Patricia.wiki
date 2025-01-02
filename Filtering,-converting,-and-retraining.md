@@ -6,7 +6,7 @@ Patricia's aggressive net is trained using a multi-step process.
 
 **Step 2:** Grab a subset of positions that fit a certain criteria. In Patricia's case, it's "be down in material but have compensation".
 
-**Step 3:** Continue training the network in Step 1, this time on the new data at a much lower learning rate. You can do this with the `--resume` function in [Bullet](https://github.com/jw1912/bullet).
+**Step 3:** Continue training the network in Step 1, this time on the new data at a much lower learning rate. You can do this with the `trainer.load_checkpoint()` function in [Bullet](https://github.com/jw1912/bullet).
 
 For Patricia, I found that the best learning rate to use for retraining was `0.00000075`, though this varies from dataset to dataset. An approximation can be done empirically by retraining on ever larger LRs until you reach a satisfactory balance between style gain and Elo loss
 
